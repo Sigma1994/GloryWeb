@@ -41,7 +41,7 @@ export function ServicesAndFees({ onSelectService }: ServicesAndFeesProps) {
               className={`flex flex-col justify-between rounded-xl bg-[#FFFFFF] p-7 shadow-[0_2px_12px_rgba(26,36,33,0.04)] transition-colors duration-150 ${
                 tier.featured
                   ? 'border-2 border-[#1F473E]'
-                  : 'border border-[#DCD7CD] hover:border-[var(--accent-terracotta)]'
+                  : 'border border-[#DCD7CD] hover:border-[var(--accent-slate-blue-soft)]'
               }`}
             >
               <div>
@@ -77,7 +77,7 @@ export function ServicesAndFees({ onSelectService }: ServicesAndFeesProps) {
                 className={`inline-flex min-h-[48px] w-full items-center justify-center rounded-lg px-5 py-3 text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                   tier.featured
                     ? 'bg-[#943E27] text-white hover:bg-[#7A311E]'
-                    : 'border border-[#1F473E] bg-[#FFFFFF] text-[#1F473E] hover:bg-[#E4ECE8]'
+                    : 'border border-[var(--accent-slate-blue)] bg-[#FFFFFF] text-[var(--accent-slate-blue)] hover:border-[var(--accent-slate-blue-hover)] hover:bg-[var(--surface-sky-blue)]/55'
                 }`}
               >
                 {tier.ctaLabel}

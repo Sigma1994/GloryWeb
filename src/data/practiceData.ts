@@ -1,7 +1,7 @@
 export const PRACTICE_INFO = {
   practiceName: 'Glory to the Mind',
   practitionerName: 'Glory Odhiera',
-  credentialTitle: 'Counselling Psychologist',
+  credentialTitle: 'Psychologist',
   domain: 'https://glorytothemind.com',
   email: 'bookings@glorytothemind.com',
   web3FormsAccessKey: 'e5770a5b-5dce-4d02-b922-f830775966ed',
@@ -10,8 +10,8 @@ export const PRACTICE_INFO = {
   whatsappDefaultUrl:
     'https://wa.me/254725059982?text=Hello%20Glory%2C%20I%20visited%20glorytothemind.com%20and%20would%20like%20to%20inquire%20about%20a%20therapy%20consultation.',
   locationShort: 'Nairobi & Online via Zoom',
-  cpbNote: 'CPB Licensed Practitioner (Act No. 14 of 2014)',
-  associationNote: 'Member, Kenya Counselling & Psychological Association (KCPA)',
+  cpbNote: 'CPB/MOH Counselors and Psychologists Board',
+  associationNote: 'MPAK Medical Psychologist Association of Kenya',
   languages: 'English & Kiswahili',
   hoursWeekday: 'Monday to Friday · 8:30 AM to 6:00 PM EAT',
   hoursSaturday: 'Saturday · 9:00 AM to 1:00 PM EAT',
@@ -416,7 +416,7 @@ export const GLORY_JOURNALS: JournalEntry[] = [
     pullQuote:
       'Being capable is not proof that you are okay. Often, competence is simply the neatest place to hide exhaustion.',
     paragraphs: [
-      'In my work as a counselling psychologist, some of the most depleted adults I meet are the ones everybody else leans on. Their colleagues describe them as calm under pressure. Their siblings call them first during an emergency. On paper, their lives look steady, organized, and enviable. Yet once the door closes or the Zoom camera turns on, the mask drops in seconds.',
+      'In my work as a psychologist, some of the most depleted adults I meet are the ones everybody else leans on. Their colleagues describe them as calm under pressure. Their siblings call them first during an emergency. On paper, their lives look steady, organized, and enviable. Yet once the door closes or the Zoom camera turns on, the mask drops in seconds.',
       'We rarely talk about the hidden cost of being "the strong one." From childhood, many of us learned that love and safety came from being low-maintenance, dependable, and unbothered. You stopped asking for help early because someone else always seemed to have a bigger crisis. Over time, carrying everyone else stopped feeling like a choice and started feeling like your identity.',
       'The problem with high-functioning burnout or quiet depression is that nobody intervenes when you are still performing well. People applaud your resilience while you are running on fumes. You tell yourself you cannot possibly be struggling because you still get up, go to work in Westlands or Upper Hill, smile at church, and send M-Pesa when asked. Inside, though, joy feels flat, small setbacks trigger sudden irritation, and Sunday evenings arrive with a quiet dread in your chest.',
       'Healing begins the moment you give yourself permission to be human before you collapse. You do not have to earn support by falling apart at work or losing your temper at home. Strength does not mean carrying everything silently until your body forces you to stop. Sometimes the bravest decision a capable adult can make is sitting down in a confidential space and admitting, "I look fine to everyone else, and I am genuinely tired."',

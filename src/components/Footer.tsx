@@ -47,7 +47,9 @@ export function Footer() {
               {PRACTICE_INFO.practitionerName}, {PRACTICE_INFO.credentialTitle}. Confidential
               therapy sessions and mental wellness resources in Nairobi and online via Zoom.
             </p>
-            <p className="mt-3 text-[0.875rem] text-[#BFB7A9]">{PRACTICE_INFO.cpbNote}</p>
+            <p className="mt-3 text-[0.875rem] text-[#BFB7A9]">
+              {PRACTICE_INFO.cpbNote} <span aria-hidden="true">·</span> {PRACTICE_INFO.associationNote}
+            </p>
           </div>
 
           <div className="md:col-span-4">

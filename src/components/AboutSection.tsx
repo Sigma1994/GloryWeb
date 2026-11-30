@@ -54,8 +54,8 @@ export function AboutSection() {
             </figure>
 
             <div className="rounded-xl border border-[#DCD7CD] bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(26,36,33,0.04)]">
-              <p className="mb-1.5 text-[0.8125rem] font-semibold tracking-[0.06em] text-[#1F473E]">
-                Clinical Standing
+              <p className="mb-1.5 text-[0.8125rem] font-semibold tracking-[0.06em] text-[var(--accent-slate-blue)]">
+                Clinical Standing &amp; Memberships
               </p>
               <h3 className="heading-card mb-4 text-[#1A2421]">
                 {PRACTICE_INFO.practitionerName}
@@ -64,19 +64,19 @@ export function AboutSection() {
               <dl className="space-y-3.5 border-t border-[#DCD7CD] pt-4 text-[0.925rem]">
                 <div className="flex items-start gap-3">
                   <ShieldCheck
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1F473E]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-slate-blue)]"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="font-semibold text-[#1A2421]">Statutory Standing</dt>
+                    <dt className="font-semibold text-[#1A2421]">Statutory Board</dt>
                     <dd className="text-[#3D4A45]">{PRACTICE_INFO.cpbNote}</dd>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Award
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1F473E]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-slate-blue)]"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
@@ -102,7 +102,7 @@ export function AboutSection() {
 
                 <div className="flex items-start gap-3">
                   <Globe2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1F473E]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-slate-blue)]"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
@@ -129,9 +129,9 @@ export function AboutSection() {
 
             <div className="space-y-5 text-[1.03125rem] leading-[1.7] text-[#3D4A45]">
               <p className="max-w-[62ch]">
-                Karibu. I’m Glory Odhiera, a Counselling Psychologist and the founder of Glory to
-                the Mind. My work is shaped around creating a calm, confidential sanctuary where
-                adults, couples, and teams can breathe openly without fear of judgment or stigma.
+                Karibu. I’m Glory Odhiera, a Psychologist and the founder of Glory to the Mind. My
+                work is shaped around creating a calm, confidential sanctuary where adults, couples,
+                and teams can breathe openly without fear of judgment or stigma.
               </p>
               <p className="max-w-[62ch]">
                 Starting therapy in Kenya often comes with quiet hesitation, like wondering if your

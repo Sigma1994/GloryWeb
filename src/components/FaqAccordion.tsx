@@ -18,7 +18,7 @@ export function FaqAccordion() {
       <div className="container-sanctuary">
         <div className="mx-auto max-w-[780px]">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-[0.8125rem] font-semibold tracking-[0.06em] text-[#1F473E]">
+            <p className="mb-3 text-[0.8125rem] font-semibold tracking-[0.06em] text-[var(--accent-slate-blue)]">
               Common Questions
             </p>
             <h2 id="faq-heading" className="heading-section text-[#1A2421]">
@@ -26,7 +26,7 @@ export function FaqAccordion() {
             </h2>
           </div>
 
-          <div className="divide-y divide-[#DCD7CD] rounded-xl border border-[#DCD7CD] bg-[#FFFFFF] shadow-[0_2px_12px_rgba(26,36,33,0.04)]">
+          <div className="divide-y divide-[#DCD7CD] rounded-xl border border-[var(--accent-slate-blue)]/20 bg-[#FFFFFF] shadow-[0_2px_12px_rgba(26,36,33,0.04)]">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               const panelId = `faq-panel-${item.id}`;
@@ -41,10 +41,16 @@ export function FaqAccordion() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggleItem(item.id)}
-                      className="flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-[1.03125rem] font-semibold leading-[1.4] text-[#1A2421] transition-colors hover:text-[#1F473E] cursor-pointer"
+                      className="flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-[1.03125rem] font-semibold leading-[1.4] text-[#1A2421] transition-colors hover:text-[var(--accent-slate-blue)] cursor-pointer"
                     >
                       <span>{item.question}</span>
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F8F7F4] text-[#1F473E]">
+                      <span
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                          isOpen
+                            ? 'border-[var(--accent-slate-blue)]/30 bg-[var(--surface-sky-blue)]/70 text-[var(--accent-slate-blue)]'
+                            : 'border-transparent bg-[#F8F7F4] text-[var(--accent-slate-blue)]'
+                        }`}
+                      >
                         {isOpen ? (
                           <Minus className="h-4 w-4" aria-hidden="true" />
                         ) : (

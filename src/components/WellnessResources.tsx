@@ -206,7 +206,7 @@ export function WellnessResources({ onSelectService }: WellnessResourcesProps) {
                 <button
                   type="button"
                   onClick={handleResetBreath}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#DCD7CD] bg-[#FFFFFF] px-4 py-2.5 text-[0.9375rem] font-medium text-[#3D4A45] whitespace-nowrap transition-colors hover:bg-[#F8F7F4] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--accent-slate-blue)]/25 bg-[#FFFFFF] px-4 py-2.5 text-[0.9375rem] font-medium text-[var(--accent-slate-blue)] whitespace-nowrap transition-colors hover:border-[var(--accent-slate-blue)]/50 hover:bg-[var(--surface-sky-blue)]/45 cursor-pointer"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   <span>Reset</span>
@@ -215,14 +215,14 @@ export function WellnessResources({ onSelectService }: WellnessResourcesProps) {
             </div>
 
             {/* Pacer Readout */}
-            <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--accent-ochre)]/25 bg-[var(--surface-ochre-wash)]/55 px-6 py-7 text-center lg:col-span-5">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--accent-slate-blue)]/25 bg-[var(--surface-sky-blue)]/45 px-6 py-7 text-center lg:col-span-5">
               <div
                 className={`mb-3 flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 transition-transform duration-700 ${
                   isBreathing && phaseIndex === 0
                     ? 'scale-105 border-[var(--accent-ochre)] bg-[var(--surface-ochre-wash)]'
                     : isBreathing
-                      ? 'scale-100 border-[var(--accent-terracotta)] bg-[#FFFFFF]'
-                      : 'scale-100 border-[#BFB7A9] bg-[#FFFFFF]'
+                      ? 'scale-100 border-[var(--accent-slate-blue)] bg-[#FFFFFF]'
+                      : 'scale-100 border-[var(--accent-slate-blue-soft)] bg-[#FFFFFF]'
                 }`}
               >
                 <span className="tabular-nums font-serif-display text-[2.25rem] font-medium leading-none text-[#1A2421]">
@@ -272,7 +272,7 @@ export function WellnessResources({ onSelectService }: WellnessResourcesProps) {
           {filteredResources.map((resource) => (
             <article
               key={resource.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#DCD7CD] bg-[#FFFFFF] shadow-[0_2px_12px_rgba(26,36,33,0.04)] transition-colors duration-150 hover:border-[var(--accent-terracotta-hover)]"
+              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#DCD7CD] bg-[#FFFFFF] shadow-[0_2px_12px_rgba(26,36,33,0.04)] transition-colors duration-150 hover:border-[var(--accent-slate-blue-soft)]"
             >
               <div>
                 <div className="aspect-[16/10] overflow-hidden border-b border-[#DCD7CD] bg-[#EFECE6]">
@@ -285,7 +285,16 @@ export function WellnessResources({ onSelectService }: WellnessResourcesProps) {
                 </div>
                 <div className="p-6 pb-0 sm:p-7 sm:pb-0">
                   <p className="mb-2.5 text-[0.8125rem] font-medium text-[#46544E]">
-                    <span className="text-[var(--accent-ochre-deep)]">{resource.category}</span>
+                    <span
+                      className={
+                        resource.category === 'Anxiety & Grounding' ||
+                        resource.category === 'Grief & Transitions'
+                          ? 'text-[var(--accent-slate-blue)]'
+                          : 'text-[var(--accent-ochre-deep)]'
+                      }
+                    >
+                      {resource.category}
+                    </span>
                     <span className="mx-2" aria-hidden="true">·</span>
                     <span>{resource.readTime}</span>
                   </p>

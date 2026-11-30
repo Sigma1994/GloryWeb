@@ -328,8 +328,8 @@ export function BookingSection({
                 )}
 
                 {/* Kenya Data Protection Act (2019) confidentiality notice */}
-                <div className="flex items-start gap-2.5 rounded-lg bg-[#F8F7F4] px-4 py-3 text-[0.875rem] leading-[1.55] text-[#3D4A45]">
-                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#1F473E]" aria-hidden="true" />
+                <div className="flex items-start gap-2.5 rounded-lg border border-[var(--accent-slate-blue)]/20 bg-[var(--surface-blue-wash)]/65 px-4 py-3 text-[0.875rem] leading-[1.55] text-[#3D4A45]">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-slate-blue)]" aria-hidden="true" />
                   <p>
                     Protected under clinical ethics &amp; the Kenya Data Protection Act (2019). Your
                     inquiry goes privately to Glory Odhiera and is never shared with employers,
@@ -383,7 +383,7 @@ export function BookingSection({
 
               <dl className="space-y-4 text-[0.9375rem] text-[#3D4A45]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1F473E]" strokeWidth={1.6} aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-slate-blue)]" strokeWidth={1.6} aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-[#1A2421]">Location &amp; Format</dt>
                     <dd>
@@ -395,7 +395,7 @@ export function BookingSection({
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#1F473E]" strokeWidth={1.6} aria-hidden="true" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-slate-blue)]" strokeWidth={1.6} aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-[#1A2421]">Consultation Hours</dt>
                     <dd className="tabular-nums">{PRACTICE_INFO.hoursWeekday}</dd>
@@ -404,7 +404,7 @@ export function BookingSection({
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#1F473E]" strokeWidth={1.6} aria-hidden="true" />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-slate-blue)]" strokeWidth={1.6} aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-[#1A2421]">Booking Email</dt>
                     <dd>

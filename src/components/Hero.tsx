@@ -68,15 +68,15 @@ export function Hero() {
           {/* Unboxed micro-trust strip */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#DCD7CD] pt-6 text-[0.9rem] font-medium text-[#3D4A45]">
             <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#1F473E]" strokeWidth={1.7} aria-hidden="true" />
-              <span>CPB Licensed (Act No. 14 of 2014)</span>
+              <ShieldCheck className="h-4 w-4 text-[var(--accent-slate-blue)]" strokeWidth={1.7} aria-hidden="true" />
+              <span>CPB/MOH Counselors &amp; Psychologists Board</span>
             </span>
             <span className="inline-flex items-center gap-2">
-              <Lock className="h-4 w-4 text-[#1F473E]" strokeWidth={1.7} aria-hidden="true" />
+              <Lock className="h-4 w-4 text-[var(--accent-slate-blue)]" strokeWidth={1.7} aria-hidden="true" />
               <span>100% Confidential</span>
             </span>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#1F473E]" strokeWidth={1.7} aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-[var(--accent-slate-blue)]" strokeWidth={1.7} aria-hidden="true" />
               <span>Nairobi &amp; Online via Zoom</span>
             </span>
           </div>
@@ -95,9 +95,9 @@ export function Hero() {
               <div className="aspect-[3/4] overflow-hidden bg-[#EFECE6]">
                 <SanctuaryImage
                   src="/src/assets/images/gloria_portrait_real.jpg"
-                  alt="Glory Odhiera, Counselling Psychologist at Glory to the Mind in Nairobi"
+                  alt="Glory Odhiera, Psychologist at Glory to the Mind in Nairobi"
                   loading="eager"
-                  fallbackLabel="Glory Odhiera · Counselling Psychologist"
+                  fallbackLabel="Glory Odhiera · Psychologist"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
