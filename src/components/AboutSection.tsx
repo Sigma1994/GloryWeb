@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import {
-  GLORIA_JOURNALS,
+  GLORY_JOURNALS,
   PRACTICE_INFO,
   type JournalEntry,
 } from '../data/practiceData';
@@ -121,7 +121,7 @@ export function AboutSection() {
           {/* Right 7 columns: First-person editorial bio (62ch measure) */}
           <div className="lg:col-span-7">
             <p className="mb-3 text-[0.8125rem] font-semibold tracking-[0.06em] text-[#1F473E]">
-              About Gloria Odhiera
+              About Glory Odhiera
             </p>
             <h2 id="about-heading" className="heading-section mb-6 text-[#1A2421]">
               Warm clinical rigour, rooted in our lived Kenyan reality.
@@ -129,7 +129,7 @@ export function AboutSection() {
 
             <div className="space-y-5 text-[1.03125rem] leading-[1.7] text-[#3D4A45]">
               <p className="max-w-[62ch]">
-                Karibu. I’m Gloria Odhiera, a Counselling Psychologist and the founder of Glory to
+                Karibu. I’m Glory Odhiera, a Counselling Psychologist and the founder of Glory to
                 the Mind. My work is shaped around creating a calm, confidential sanctuary where
                 adults, couples, and teams can breathe openly without fear of judgment or stigma.
               </p>
@@ -150,7 +150,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Uncrowded Editorial Journal Index: 5 short personal notes from Gloria */}
+        {/* Uncrowded Editorial Journal Index: 5 short personal notes from Glory */}
         <div
           id="journal"
           className="mt-14 grid grid-cols-1 gap-8 border-t border-[#DCD7CD] pt-12 lg:grid-cols-12 lg:gap-12"
@@ -158,20 +158,20 @@ export function AboutSection() {
           <div className="lg:col-span-4">
             <p className="mb-2 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold tracking-[0.06em] text-[var(--accent-ochre-deep)]">
               <Feather className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Gloria’s Personal Journal</span>
+              <span>Glory’s Personal Journal</span>
             </p>
             <h3 className="font-serif-display mb-3 text-[1.5rem] font-medium leading-[1.25] text-[#1A2421]">
               Short, honest notes on the struggles we rarely say aloud.
             </h3>
             <p className="max-w-[38ch] text-[0.95rem] leading-[1.68] text-[#3D4A45]">
-              Five brief reflections from Gloria Odhiera on burnout, faith, family money pressure,
+              Five brief reflections from Glory Odhiera on burnout, faith, family money pressure,
               silent distance at home, and late-night restlessness.
             </p>
           </div>
 
           <div className="overflow-hidden rounded-xl border border-[#DCD7CD] bg-[#FFFFFF] shadow-[0_2px_12px_rgba(26,36,33,0.04)] lg:col-span-8">
             <ul className="divide-y divide-[#DCD7CD]">
-              {GLORIA_JOURNALS.map((entry) => (
+              {GLORY_JOURNALS.map((entry) => (
                 <li key={entry.id}>
                   <button
                     type="button"
@@ -231,7 +231,7 @@ export function AboutSection() {
               <div>
                 <p className="mb-1.5 text-[0.8125rem] font-medium text-[#46544E]">
                   <span className="font-semibold text-[var(--accent-ochre-deep)]">
-                    Gloria’s Journal {activeJournal.number}
+                    Glory’s Journal {activeJournal.number}
                   </span>
                   <span className="mx-2" aria-hidden="true">
                     ·
@@ -292,7 +292,7 @@ export function AboutSection() {
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#1E5E43] px-5 py-2.5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-[#164A33]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Talk to Gloria on WhatsApp</span>
+                <span>Talk to Glory on WhatsApp</span>
               </a>
               <button
                 type="button"

@@ -71,7 +71,7 @@ export function BookingSection({
     setErrorMessage('');
 
     const messageSummary = [
-      `Hello Gloria, I would like to request a consultation via glorytothemind.com.`,
+      `Hello Glory, I would like to request a consultation via glorytothemind.com.`,
       `Name: ${trimmedName}`,
       `Service: ${service}`,
       `Phone: ${trimmedPhone}`,
@@ -111,7 +111,7 @@ export function BookingSection({
     } catch {
       setStatus('error');
       setErrorMessage(
-        'Your network could not reach the form relay right now. Please tap the WhatsApp button below to send your request directly to Gloria.'
+        'Your network could not reach the form relay right now. Please tap the WhatsApp button below to send your request directly to Glory.'
       );
       return;
     }
@@ -143,7 +143,7 @@ export function BookingSection({
             Take the first quiet step at your own pace.
           </h2>
           <p className="max-w-[58ch] text-[1rem] leading-[1.68] text-[#3D4A45]">
-            Complete the brief confidential intake form below or message Gloria Odhiera directly on
+            Complete the brief confidential intake form below or message Glory Odhiera directly on
             WhatsApp to schedule your 15-minute intro call or full therapy session.
           </p>
         </div>
@@ -332,7 +332,7 @@ export function BookingSection({
                   <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#1F473E]" aria-hidden="true" />
                   <p>
                     Protected under clinical ethics &amp; the Kenya Data Protection Act (2019). Your
-                    inquiry goes privately to Gloria Odhiera and is never shared with employers,
+                    inquiry goes privately to Glory Odhiera and is never shared with employers,
                     insurers, or third parties.
                   </p>
                 </div>
@@ -363,7 +363,7 @@ export function BookingSection({
                 Message directly on WhatsApp
               </h3>
               <p className="mb-5 text-[0.95rem] leading-[1.65] text-[#3D4A45]">
-                WhatsApp is the quickest way to reach Gloria Odhiera for availability checks,
+                WhatsApp is the quickest way to reach Glory Odhiera for availability checks,
                 15-minute intro calls, Zoom links, or corporate inquiries.
               </p>
 

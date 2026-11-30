@@ -95,9 +95,9 @@ export function Hero() {
               <div className="aspect-[3/4] overflow-hidden bg-[#EFECE6]">
                 <SanctuaryImage
                   src="/src/assets/images/gloria_portrait_real.jpg"
-                  alt="Gloria Odhiera, Counselling Psychologist at Glory to the Mind in Nairobi"
+                  alt="Glory Odhiera, Counselling Psychologist at Glory to the Mind in Nairobi"
                   loading="eager"
-                  fallbackLabel="Gloria Odhiera · Counselling Psychologist"
+                  fallbackLabel="Glory Odhiera · Counselling Psychologist"
                   className="h-full w-full object-cover object-top"
                 />
               </div>

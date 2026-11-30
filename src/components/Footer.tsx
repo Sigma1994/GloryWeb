@@ -70,7 +70,7 @@ export function Footer() {
               </li>
               <li>
                 <a href="#about" className="hover:text-[#FFFFFF] hover:underline">
-                  About Gloria Odhiera
+                  About Glory Odhiera
                 </a>
               </li>
               <li>

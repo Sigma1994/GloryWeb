@@ -1,6 +1,6 @@
 export const PRACTICE_INFO = {
   practiceName: 'Glory to the Mind',
-  practitionerName: 'Gloria Odhiera',
+  practitionerName: 'Glory Odhiera',
   credentialTitle: 'Counselling Psychologist',
   domain: 'https://glorytothemind.com',
   email: 'bookings@glorytothemind.com',
@@ -8,7 +8,7 @@ export const PRACTICE_INFO = {
   whatsappNumberDisplay: '+254 725 059 982',
   whatsappDigits: '254725059982',
   whatsappDefaultUrl:
-    'https://wa.me/254725059982?text=Hello%20Gloria%2C%20I%20visited%20glorytothemind.com%20and%20would%20like%20to%20inquire%20about%20a%20therapy%20consultation.',
+    'https://wa.me/254725059982?text=Hello%20Glory%2C%20I%20visited%20glorytothemind.com%20and%20would%20like%20to%20inquire%20about%20a%20therapy%20consultation.',
   locationShort: 'Nairobi & Online via Zoom',
   cpbNote: 'CPB Licensed Practitioner (Act No. 14 of 2014)',
   associationNote: 'Member, Kenya Counselling & Psychological Association (KCPA)',
@@ -270,7 +270,7 @@ export const WELLNESS_RESOURCES: WellnessResource[] = [
     readTime: '3 min guide',
     title: 'What Actually Happens in Your First Therapy Session (And What You Never Have to Force)',
     summary:
-      'Demystifying your first 60 to 90 minutes with Gloria Odhiera so uncertainty never keeps you from reaching out.',
+      'Demystifying your first 60 to 90 minutes with Glory Odhiera so uncertainty never keeps you from reaching out.',
     imageUrl: '/src/assets/images/kilimani_sanctuary_room_1796029930946.jpg',
     imageAlt: 'Sunlit therapy consultation space with two comfortable linen armchairs',
     keyTakeaways: [
@@ -311,14 +311,14 @@ export const TESTIMONIALS: TestimonialItem[] = [
     initials: 'D***** O*****',
     contextPlaceholder: 'Individual Therapy · Nairobi',
     quote:
-      'Talking about family expectations and money pressure felt impossible with friends because everyone just tells you to pray harder or tough it out. Gloria never dismissed that part of my life. She helped me separate loving my parents from carrying every single crisis on my own shoulders.',
+      'Talking about family expectations and money pressure felt impossible with friends because everyone just tells you to pray harder or tough it out. Glory never dismissed that part of my life. She helped me separate loving my parents from carrying every single crisis on my own shoulders.',
   },
   {
     id: 'testimonial-3',
     initials: 'C***** & T***** K*****',
     contextPlaceholder: 'Couples Counselling · Nairobi',
     quote:
-      'We didn’t come in because our marriage was ending. From the outside, everything looked fine: we were paying bills, raising our kids, and getting through busy weeks. Yet every small disagreement over money, extended family, or coming home late was turning into three days of cold silence. The tension sat over the whole house, and we were both tired of walking on eggshells. Gloria helped us notice how quickly we slipped into defence mode instead of actually hearing each other. Learning how to pause mid-argument, take twenty minutes to settle, and genuinely come back to finish the conversation changed our home. Having a calm, neutral space to practice talking without anyone taking sides made all the difference.',
+      'We didn’t come in because our marriage was ending. From the outside, everything looked fine: we were paying bills, raising our kids, and getting through busy weeks. Yet every small disagreement over money, extended family, or coming home late was turning into three days of cold silence. The tension sat over the whole house, and we were both tired of walking on eggshells. Glory helped us notice how quickly we slipped into defence mode instead of actually hearing each other. Learning how to pause mid-argument, take twenty minutes to settle, and genuinely come back to finish the conversation changed our home. Having a calm, neutral space to practice talking without anyone taking sides made all the difference.',
   },
 ];
 
@@ -335,7 +335,7 @@ export const EXPECT_STEPS: ExpectStep[] = [
     title: 'Send a Brief Note',
     subtitle: '2 minutes · Private form or WhatsApp',
     description:
-      'Fill out the short intake form below or message Gloria directly on WhatsApp (+254 725 059 982). No need to write your life story; just share what is bringing you in and your preferred window.',
+      'Fill out the short intake form below or message Glory directly on WhatsApp (+254 725 059 982). No need to write your life story; just share what is bringing you in and your preferred window.',
   },
   {
     number: '02',
@@ -404,7 +404,7 @@ export interface JournalEntry {
   closingNote: string;
 }
 
-export const GLORIA_JOURNALS: JournalEntry[] = [
+export const GLORY_JOURNALS: JournalEntry[] = [
   {
     id: 'journal-strong-one-tax',
     number: '01',

@@ -136,7 +136,7 @@ export function WellnessResources({ onSelectService }: WellnessResourcesProps) {
               Grounded guides and nervous-system tools you can use tonight.
             </h2>
             <p className="max-w-[58ch] text-[1rem] leading-[1.68] text-[#3D4A45]">
-              Practical, culturally grounded psychoeducation written by Gloria Odhiera to support
+              Practical, culturally grounded psychoeducation written by Glory Odhiera to support
               you between sessions or while deciding if therapy is your next step.
             </p>
           </div>

@@ -18,7 +18,7 @@ export function WhatsAppFab() {
       href={PRACTICE_INFO.whatsappDefaultUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Chat on WhatsApp with Gloria Odhiera (${PRACTICE_INFO.whatsappNumberDisplay})`}
+      aria-label={`Chat on WhatsApp with Glory Odhiera (${PRACTICE_INFO.whatsappNumberDisplay})`}
       title={`WhatsApp ${PRACTICE_INFO.whatsappNumberDisplay}`}
       className={`fixed right-4 z-40 inline-flex h-12 min-w-[48px] items-center justify-center gap-2 rounded-full border border-[#FFFFFF]/25 bg-[#1E5E43] text-white shadow-[0_6px_20px_rgba(26,36,33,0.18)] transition-[bottom,background-color,box-shadow] duration-200 hover:bg-[#164A33] hover:shadow-[0_8px_24px_rgba(26,36,33,0.24)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F473E] sm:right-6 sm:px-4 ${
         mobileBarVisible ? 'bottom-[70px] md:bottom-6' : 'bottom-4 md:bottom-6'
