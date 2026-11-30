@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PRACTICE_INFO } from '../data/practiceData';
+import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
   { label: 'Who I Help', href: '#who-i-help' },
@@ -38,12 +39,13 @@ export function Navbar() {
 
       <header className="sticky top-0 z-40 h-[60px] border-b border-[#DCD7CD] bg-[#F8F7F4]/92 backdrop-blur-md md:h-[76px]">
         <div className="container-sanctuary flex h-full items-center justify-between gap-8">
-          {/* Zone 1: Single-line Wordmark */}
+          {/* Zone 1: Single-line Wordmark + Brand Mark */}
           <a
             href="#top"
-            className="font-serif-display text-[1.25rem] font-semibold tracking-[-0.02em] text-[#1A2421] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 font-serif-display text-[1.2rem] font-semibold tracking-[-0.02em] text-[#1A2421] whitespace-nowrap shrink-0 sm:text-[1.25rem]"
           >
-            {PRACTICE_INFO.practiceName}
+            <BrandMark className="h-7 w-7 shrink-0" />
+            <span>{PRACTICE_INFO.practiceName}</span>
           </a>
 
           {/* Zone 2: Concise single-line desktop nav links */}

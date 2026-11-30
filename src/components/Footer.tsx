@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PhoneCall, X } from 'lucide-react';
 import { PRACTICE_INFO } from '../data/practiceData';
+import { BrandMark } from './BrandMark';
 
 export function Footer() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -40,9 +41,12 @@ export function Footer() {
         {/* Footer Columns */}
         <div className="grid grid-cols-1 gap-10 border-b border-[#3D4A45] pb-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif-display text-[1.35rem] font-medium text-[#FFFFFF]">
-              {PRACTICE_INFO.practiceName}
-            </p>
+            <div className="flex items-center gap-2.5">
+              <BrandMark className="h-7 w-7 shrink-0" />
+              <p className="font-serif-display text-[1.35rem] font-medium text-[#FFFFFF]">
+                {PRACTICE_INFO.practiceName}
+              </p>
+            </div>
             <p className="mt-2 max-w-[40ch] text-[0.9375rem] leading-[1.65] text-[#DCD7CD]">
               {PRACTICE_INFO.practitionerName}, {PRACTICE_INFO.credentialTitle}. Confidential
               therapy sessions and mental wellness resources in Nairobi and online via Zoom.
