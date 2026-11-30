@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glorytothemind.com/sitemap.xml

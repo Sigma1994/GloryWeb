@@ -1,0 +1,422 @@
+Phase 3: Elaborate UI/UX Design System & Copywriting Architecture
+Design Philosophy: "Warm Grounded Sanctuary"
+When a Kenyan adult searches for a psychologist—often late at night, carrying stigma, burnout, grief, or relationship overwhelm—two visual failures cause them to close the tab within 4 seconds:
+Cold Medical Sterility: Stark #FFFFFF backgrounds, #007BFF hospital blues, and stock photos of clipboards trigger a feeling of being diagnosed or institutionalized.
+Loud Startup Marketing: Neon gradients, countdown timers, aggressive chat popups, and hustle-culture aesthetics trigger immediate distrust.
+Your interface must feel like walking into a quiet, sunlit room in Kilimani or Karen with warm timber, indoor plants, linen upholstery, and an unhurried human presence.
+3.1 Color Psychology & Design Tokens (WCAG AAA Verified)
+Every color pairing below has been mathematically checked for contrast so body copy and primary CTAs meet WCAG AAA (
+≥
+7
+:
+1
+≥7:1
+) or strong AA+ (
+≥
+5.5
+:
+1
+≥5.5:1
+) accessibility standards—essential for readers experiencing high cognitive load or viewing on mid-brightness Android screens under Kenyan daylight.
+CSS
+:root {
+  /* === SURFACES & CANVAS === */
+  --bg-primary: #F8F7F4;          /* Warm Alabaster: eliminates harsh clinical white glare; slows visual scanning */
+  --bg-secondary: #EFECE6;        /* Soft Oat Stone: subtle tonal shift to separate sections without jarring dividers */
+  --surface-elevated: #FFFFFF;    /* Clean Paper: reserved strictly for interactive cards, forms, & FAQ items */
+  --surface-tint: #E4ECE8;        /* Pale Eucalyptus Wash: used for trust badges, KCPA/CPB pills, & highlighted step numbers */
+
+  /* === TEXT HIERARCHY (Verified against #F8F7F4 & #FFFFFF) === */
+  --text-primary: #1A2421;        /* Deep Forest-Charcoal: 15.0:1 contrast on #F8F7F4 (AAA). Softer & warmer than pure #000 */
+  --text-secondary: #3D4A45;      /* Slate Moss: 8.6:1 contrast on #F8F7F4 (AAA). Used for body paragraphs & descriptions */
+  --text-muted: #46544E;          /* Deep Sage Gray: 7.4:1 contrast on #F8F7F4 (AAA). Used for captions, metadata, & fee notes */
+
+  /* === BRAND & CLINICAL ACCENTS === */
+  --accent-primary: #1F473E;      /* Deep Botanical Pine: 10.0:1 with white text (AAA). Signals grounding, stability, & confidentiality */
+  --accent-primary-hover: #15332C;/* Deeper Pine on hover/focus */
+  --cta-warm: #943E27;            /* Grounded Kenyan Terracotta: 7.06:1 with white text (AAA). Warm, human urgency without red "alarm" stress */
+  --cta-warm-hover: #7A311E;      /* Deep Clay hover state */
+  --whatsapp-sage: #1E5E43;       /* Harmonized Botanical Green for secondary WhatsApp CTA (prevents jarring neon #25D366 clash) */
+
+  /* === BORDERS, DIVIDERS & STATES === */
+  --border-hairline: #DCD7CD;     /* Warm Sand: 1px structural borders that replace heavy drop shadows */
+  --border-strong: #BFB7A9;       /* Input borders in resting state for clear form affordance */
+  --focus-ring: #1F473E;          /* High-visibility 2px outline + 3px offset for keyboard navigation */
+  --status-success-bg: #E6F2EC;
+  --status-success-text: #164A33;
+  --status-error-bg: #FBECE8;
+  --status-error-text: #8A2B17;
+
+  /* === RADII & ELEVATION === */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 2px 12px rgba(26, 36, 33, 0.04);
+  --shadow-hover: 0 8px 24px rgba(26, 36, 33, 0.07);
+}
+Psychological Rationale
+Warm Alabaster (#F8F7F4) & Oat Stone (#EFECE6): Pure #FFFFFF screens emit high blue-light glare that subconsciously mimics hospital fluorescent lighting. Warm alabaster lowers sympathetic arousal and makes long-form reading feel like an editorial journal.
+Botanical Pine (#1F473E): In cross-cultural color psychology, deep organic greens signal safety, steady growth, and emotional containment—unlike sterile hospital cyan.
+Grounded Terracotta (#943E27): Pure bright red triggers threat/error alarms, while vibrant orange feels commercial. Earthy terracotta evokes East African clay and warmth—inviting action ("Book a Consultation") without pressure.
+3.2 Typography Scale & Micro-Typography
+Google Fonts Pairing:
+Display & Headings (--font-serif): Fraunces (weights 400, 500, 600, italic 400). An editorial variable serif with subtle organic curves and "soft" optical sizing (SOFT axis). It conveys doctoral authority and human empathy simultaneously.
+Body & UI (--font-sans): Plus Jakarta Sans (weights 400, 500, 600, 700). A clean, geometric-humanist sans-serif with generous x-height and open counters (a, e, s), remaining effortlessly readable at 15px–18px on budget Android viewports.
+CSS
+:root {
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Modular Scale (375px mobile -> 1280px desktop) */
+  --text-h1: clamp(2.15rem, 4.2vw + 1rem, 3.5rem);     /* 34px -> 56px */
+  --text-h2: clamp(1.65rem, 2.5vw + 0.9rem, 2.5rem);   /* 26px -> 40px */
+  --text-h3: clamp(1.25rem, 1.2vw + 0.9rem, 1.55rem);  /* 20px -> 25px */
+  --text-h4: clamp(1.05rem, 0.6vw + 0.9rem, 1.2rem);   /* 17px -> 19px */
+  --text-body-lg: clamp(1.0625rem, 0.4vw + 0.95rem, 1.1875rem); /* 17px -> 19px */
+  --text-body: 1rem;                                   /* 16px strict floor */
+  --text-sm: 0.875rem;                                 /* 14px captions/metadata */
+  --text-xs: 0.785rem;                                 /* 12.5px uppercase eyebrows */
+}
+Micro-Typography Rules
+Line Heights (leading): 1.12 for H1, 1.2 for H2, 1.3 for H3, and a generous 1.68 for body prose so anxious readers never lose their place across lines.
+Letter Spacing (tracking): -0.025em on H1/H2 (tightens large serif display elegance), 0em on body text, and +0.08em on uppercase section eyebrows (12.5px, font-weight: 600).
+Optimal Measure: Constrain all narrative paragraphs (p, bio text, FAQ answers) to max-width: 62ch (~60ch–65ch). Wide 100-character lines cause visual fatigue and abandonment.
+Tabular Numerals: Apply font-variant-numeric: tabular-nums; on KES fee amounts and phone numbers so digits align cleanly.
+3.3 Spatial Rhythm, Layout & Visual Restraint
+Grid & Container System:
+Outer container: width: min(1140px, 100% - 2.5rem); margin-inline: auto; (20px mobile gutters, 40px+ desktop breathing room).
+Desktop sections use an asymmetric 12-column CSS Grid (e.g., 7fr 5fr in the Hero and Bio sections) collapsing gracefully into a single stacked column below 900px.
+Vertical Breathing Room:
+Section padding: padding-block: clamp(4.25rem, 8vw, 6.75rem);
+Alternate --bg-primary and --bg-secondary across sections instead of horizontal <hr> lines—creating gentle visual chapters.
+Border-Over-Shadow Rule:
+Cards use background: var(--surface-elevated); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);. Avoid heavy SaaS drop shadows (0 20px 50px rgba(...)) which look loud and synthetic.
+Mobile Navigation Ergonomics:
+Keep header links to 4 items max (Who I Help, Services & Fees, About, FAQ) plus 1 warm CTA pill (Book Session).
+Below 860px, collapse links into a clean full-width slide-down drawer with minimum 48px × 48px tap targets (14px vertical spacing between links).
+Include a discreet bottom sticky mobile bar (visible only < 768px after scrolling past the Hero) with two 48px-tall buttons: Book Intake + WhatsApp Chat—vital because over 75% of Kenyan traffic arrives via mobile smartphones.
+Strict Anti-Patterns (Never Include):
+NO cliché stock photos (people holding their head in darkness, puzzle-piece brains, two people sitting across a clipboard, or handshakes).
+NO aggressive timed popups ("Wait! Get 10% off your first therapy session!"), live visitor counters, or fake urgency badges.
+NO auto-playing background videos or heavy parallax scroll-jacking (slows down Kenyan 4G/mobile data and triggers motion nausea).
+NO star-rating testimonial widgets (unethical under clinical psychology codes of conduct regarding client solicitation/confidentiality).
+3.4 Kenyan Clinical Trust Signals & Ethics Integration
+In Kenya, clients fear two things most: quacks without regulatory standing and gossip/breach of confidentiality[30]. Integrate these trust anchors visibly and tastefully:
+Statutory Registration & Professional Membership Strip (Hero Footer & About Section):
+Style as muted eucalyptus-tinted pills (--surface-tint, --accent-primary text, small shield/check SVG icon):
+CPB Licensed Practitioner (Counsellors and Psychologists Board — Act No. 14 of 2014)[30][31] — list your exact Registration/License number (e.g., Reg. No. CPB/XXXX/2026).
+Full Member — KCPA / KPA (Kenya Counselling and Psychological Association / Kenya Psychological Association)[30].
+Kenya Data Protection Act (2019) Confidentiality Badge (Directly Inside the Booking Form):
+Place a calm lock-icon notice directly above the Submit button: "Protected under clinical ethics & the Kenya Data Protection Act (2019). Your inquiry goes directly to my encrypted practice inbox—never shared with employers, insurers, or third parties."
+M-Pesa & Fee Transparency (Inside the Services Section):
+Kenyans hesitate to inquire when fees are hidden ("Will this cost KES 15,000?"). List clear ranges/rates in KES with explicit payment acceptance badges: M-Pesa Paybill / Till, Bank Transfer (EFT/PesaLink), and Invoice Receipts for Corporate/Insurance Reimbursement.
+Portrait Photography Direction (Zero Stock Clichés):
+Shoot a real portrait on a modern smartphone in Portrait Mode or DSLR near a large window during soft morning light (9:00–10:30 AM) in Nairobi.
+Wardrobe: Warm earth tones, olive, cream, navy, or soft linen—avoid stiff corporate black suits or white lab coats.
+Framing & Expression: Chest-up (4:5 aspect ratio), soft neutral/leafy background slightly out of focus, relaxed shoulders, warm grounded half-smile looking directly into the lens.
+3.5 Section-by-Section Wireframe & Conversion Copywriting
+Section 0: Sticky Navigation Bar
+Layout: height: 76px, frosted warm glass (rgba(248, 247, 244, 0.92) + backdrop-filter: blur(10px)), subtle 1px solid var(--border-hairline) bottom edge. Left: Serif Wordmark (Dr. Amani Wanjiku / Counselling Psychologist). Center/Right: 4 text links + 1 Terracotta CTA button (Book Consultation).
+Section 1: Hero Section (--bg-primary)
+Wireframe: 12-column grid (7 cols left text / 5 cols right framed portrait with border-radius: 20px and a soft eucalyptus offset accent frame). Below buttons: compact 3-item Trust Strip.
+Copywriting:
+Eyebrow: NAIROBI & ONLINE ACROSS KENYA · CPB LICENSED
+H1: A quiet, confidential space to untangle what feels too heavy to carry alone.
+Subheadline (60ch max): Evidence-based counselling psychology and corporate mental health support for adults, couples, and teams navigating anxiety, burnout, grief, and life transitions—in-person in Kilimani or securely online.
+Primary CTA (Terracotta): Request a 15-Min Intro Call
+Secondary CTA (Outline Pine): Chat via WhatsApp
+Micro-Trust Strip: [Shield Icon] CPB Licensed (Act No. 14 of 2014) · [Lock Icon] 100% Confidential · [Location Icon] Kilimani, Nairobi & Teletherapy
+Section 2: "Who I Help" Validation Grid (--bg-secondary)
+Wireframe: Centered intro heading + 2×3 responsive CSS Grid (6 cards on desktop, 2-col tablet, 1-col mobile). Each card has a minimal 1.5px stroke Lucide/Feather-style SVG icon, H3 title, and 2-line empathetic validation copy (avoiding cold DSM-5 labels as headlines).
+Section Heading: You don’t have to reach a breaking point before asking for support.
+6 Cards:
+Quiet Burnout & High-Functioning Exhaustion: Looking composed at work in Westlands or Upper Hill while feeling chronically depleted, irritable, or numb behind closed doors.
+Overthinking, Anxiety & Panic: Racing thoughts at 3:00 AM, chest tightness, or constant fear of letting everyone down—learning practical nervous-system regulation.
+Couples & Relationship Strain: Rebuilding communication, navigating unspoken expectations, cultural/family pressures, or healing after breaches of trust.
+Grief, Loss & Major Life Transitions: Unpacking bereavement, retrenchment, relocation, or parenthood shifts at your own pace—without being rushed to "move on."
+Intergenerational & Boundary Stress: Managing "black tax" pressures, family enmeshment, and learning how to say no without crippling guilt.
+Workplace & Leadership Well-being: Helping founders, HR leaders, and Kenyan NGO/corporate teams prevent silent attrition through grounded psychological training.
+Section 3: Services, Therapy Tiers & Transparent Investment (--bg-primary)
+Wireframe: 3-column equal-height card grid (1fr 1fr 1fr). Middle card subtly highlighted with 2px solid var(--accent-primary) border (for Individual Therapy, the core offering). Below grid: a calm M-Pesa & Sliding Scale reassurance bar.
+Section Heading: Clear options. Transparent fees. No hidden surprises.
+Tier 1 — Individual Therapy:
+Badge: In-Person (Kilimani) or Online
+Price: KES 4,500 / 50-minute session
+Bullets: CBT, ACT & Trauma-Informed Care · Personalized pace & session notes · Flexible weekly or bi-weekly cadence
+CTA: Book Individual Session
+Tier 2 — Couples Counselling:
+Badge: 75-Minute Deep Session
+Price: KES 6,500 / 75-minute session
+Bullets: Emotionally Focused & Gottman-informed · Balanced, neutral mediation · Communication & conflict repair tools
+CTA: Book Couples Session
+Tier 3 — Corporate & EAP Consultancy:
+Badge: Organisations & NGOs
+Price: Custom Quote / workshop or retainer
+Bullets: Burnout prevention & manager training · Critical incident & grief debriefing · Confidential employee therapy retainers
+CTA: Request Corporate Proposal
+Payment & Sliding Scale Strip: Accepted Payments: M-Pesa Paybill / Till, Bank Transfer, & Official Invoices for Insurance Reimbursement. A limited number of reduced-fee slots (KES 2,500) are reserved monthly for university students and early-career clients—simply mention this in your form.
+Section 4: First-Person Bio & Credentials (--bg-secondary)
+Wireframe: 5 cols warm editorial office/secondary photo (or credential summary card) + 7 cols editorial first-person narrative (max-width: 62ch).
+Heading: Warm clinical rigour, rooted in our lived Kenyan reality.
+First-Person Copy:
+"Karibu. I’m Dr. Amani Wanjiku, a Counselling Psychologist licensed by the Counsellors and Psychologists Board (CPB) with over seven years of clinical experience across Nairobi."
+"Starting therapy in Kenya often comes with quiet hesitation—wondering if your privacy will truly be guarded, or whether a therapist will actually understand the weight of family obligations, economic uncertainty, and high-pressure workplaces."
+"My practice blends evidence-based frameworks (Cognitive Behavioural Therapy, Acceptance & Commitment Therapy, and Trauma-Informed Care) with deep cultural humility. Whether we meet in my quiet Kilimani consultation room or over an encrypted video call, my goal is never to 'fix' you—it is to give you steady, practical tools to feel grounded in your own life."
+Credential List: M.A. / Ph.D. in Counselling Psychology — [Your University] · Licensed Practitioner — Counsellors & Psychologists Board (CPB) · Member — Kenya Counselling & Psychological Association (KCPA) · Languages: English & Kiswahili.
+Section 5: 3-Step "What to Expect" Flow (--bg-primary)
+Wireframe: Horizontal 3-column numbered step layout (01, 02, 03) connected by subtle hairline horizontal lines on desktop, stacking cleanly on mobile.
+Heading: What happens after you reach out?
+Step 01 — Send a Brief Note (2 Minutes): Fill out the private intake form below or message on WhatsApp. No need to write your life story—just share what’s bringing you in and your preferred time.
+Step 02 — Free 15-Minute Intro Call: We have a brief, zero-pressure phone or video chat within 24 business hours to check fit, answer your questions, and confirm scheduling.
+Step 03 — Your First 50-Minute Session: We meet in Kilimani or via private video link. You leave session one with clarity on your goals and immediate grounding practices.
+Section 6: Anxiety-Reducing FAQ Accordion (--bg-secondary)
+Wireframe: Narrow centered container (max-width: 780px), clean vertical stack of <button aria-expanded="false"> accordion items separated by 1px solid var(--border-hairline). Smooth CSS max-height / grid-template-rows expansion with a rotating + / − icon.
+5 Essential Kenyan-Context FAQs:
+Is what I share genuinely confidential—even from family or my employer? (Explains clinical confidentiality under CPB ethics & Kenya Data Protection Act 2019, plus the narrow legal exceptions around imminent harm).
+Is online therapy (teletherapy) as effective as meeting in person in Nairobi? (Yes—uses encrypted video, ideal for Westlands/CBD traffic avoidance, Mombasa/Kisumu/Eldoret clients, or Kenyan diaspora).
+How do I pay, and do I need to pay before the session? (Explains M-Pesa Paybill/Till details sent upon booking confirmation, 24-hour rescheduling courtesy, and official receipts for corporate/medical insurance claims).
+What happens during the very first session? (Reassures them there is no interrogation—we go at their comfort level, map goals, and ensure they feel safe).
+What if I’m not sure therapy is right for me right now? (Points to the free 15-minute intro call—zero obligation to continue).
+Section 7: Low-Friction Booking Form, WhatsApp & Ethical Footer (--bg-primary)
+Wireframe: 2-column split (6 cols Form Card on --surface-elevated / 6 cols Direct Contact Details, Clinic Hours, Kilimani Map Landmark, and Direct WhatsApp Card).
+Form Fields (Minimal Friction — 5 Fields Only):
+Full Name or Preferred Name (Note: "A first name or initials is fine for initial inquiry")
+Email Address
+Phone / WhatsApp Number (placeholder: +254 7XX XXX XXX)
+Service Type (<select>: Individual Therapy — In-Person Kilimani | Individual Therapy — Online | Couples Counselling | Corporate / EAP Inquiry | Free 15-Min Intro Call)
+How can I support you? (Optional & Brief) (Textarea: "Share only what feels comfortable—no need for full details yet.")
+Honeypot anti-spam hidden field + Kenya Data Protection Act reassurance line + Terracotta Submit Button (Send Confidential Inquiry).
+Footer (#1A2421 Deep Forest-Charcoal background, #F8F7F4 light text):
+Practice Name, CPB Registration No., Kilimani Nairobi & Online across Kenya, Copyright, Privacy Notice link.
+Mandatory Ethical Crisis Disclaimer Banner: "Note: This practice provides scheduled outpatient counselling and is not an emergency crisis service. If you or someone you know is in immediate danger or experiencing a mental health crisis in Kenya, please call Befrienders Kenya (+254 722 178 177), Kenya Red Cross Mental Health Helpline (1199), or visit your nearest hospital emergency department immediately."
+Phase 4: Master Prompt for Google AI Studio
+Copy and paste the exact prompt below into Google AI Studio (using Gemini 2.5 Pro / Gemini 3 with Code Execution or standard chat) to generate your complete, production-ready static codebase (index.html, styles.css, script.js).
+Text
+Act as a Principal Frontend Engineer, UI/UX Designer, and Web Accessibility (WCAG AAA) Specialist. Build a complete, production-ready, zero-dependency static website for a freelance Counselling Psychologist in Nairobi, Kenya.
+
+OUTPUT FORMAT:
+Provide three clean, complete, well-commented files ready to deploy to Cloudflare Pages:
+1. `index.html` (semantic HTML5, SEO meta tags, Open Graph tags, Schema.org JSON-LD)
+2. `styles.css` (custom properties, mobile-first responsive CSS Grid, fluid typography, zero frameworks)
+3. `script.js` (vanilla ES6+: accessible mobile nav drawer, smooth FAQ accordion, sticky mobile CTA visibility, and AJAX Web3Forms submission with inline status feedback)
+
+Do NOT omit sections or use placeholder "// add rest here" comments. Write every line of production code.
+
+=== 1. BRAND & PLACEHOLDER DATA (Clearly marked for easy editing) ===
+- Practitioner Name: Dr. Amani Wanjiku (Counselling Psychologist)
+- Practice Name: Amani Wellness Practice
+- Domain: https://amaniwellbeing.com (placeholder)
+- Email: hello@amaniwellbeing.com
+- WhatsApp: +254700000000 (use `https://wa.me/254700000000?text=Hello%20Dr.%20Amani%2C%20I%20would%20like%20to%20inquire%20about%20a%20consultation.`)
+- Location: Kilimani, Nairobi (In-Person) & Online Teletherapy across Kenya
+- Credentials: CPB Licensed Practitioner (Reg. No. CPB/XXXX/2026) | Member, KCPA
+- Form Backend: Web3Forms (`https://api.web3forms.com/submit`) with placeholder `<input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">` and honeypot `<input type="checkbox" name="botcheck" class="hidden" style="display: none;">`.
+
+=== 2. MANDATORY DESIGN SYSTEM & CSS TOKENS ===
+Embed these exact CSS custom properties in `:root`:
+- --bg-primary: #F8F7F4;
+- --bg-secondary: #EFECE6;
+- --surface-elevated: #FFFFFF;
+- --surface-tint: #E4ECE8;
+- --text-primary: #1A2421;
+- --text-secondary: #3D4A45;
+- --text-muted: #46544E;
+- --accent-primary: #1F473E;
+- --accent-primary-hover: #15332C;
+- --cta-warm: #943E27;
+- --cta-warm-hover: #7A311E;
+- --whatsapp-sage: #1E5E43;
+- --border-hairline: #DCD7CD;
+- --border-strong: #BFB7A9;
+- --focus-ring: #1F473E;
+
+TYPOGRAPHY:
+- Load Google Fonts via `<link rel="preconnect">` and `display=swap`: `Fraunces` (opsz,wght@9..144,400;9..144,500;9..144,600) and `Plus Jakarta Sans` (wght@400;500;600;700).
+- Use fluid `clamp()` sizing:
+  - H1: clamp(2.15rem, 4.2vw + 1rem, 3.5rem), line-height: 1.12, letter-spacing: -0.025em
+  - H2: clamp(1.65rem, 2.5vw + 0.9rem, 2.5rem), line-height: 1.2, letter-spacing: -0.02em
+  - H3: clamp(1.2rem, 1.2vw + 0.9rem, 1.5rem), line-height: 1.3
+  - Body: 1rem (16px floor), line-height: 1.68, max-width: 62ch on narrative paragraphs.
+  - Use `font-variant-numeric: tabular-nums` on KES prices and phone numbers.
+
+LAYOUT & VISUAL RESTRAINT:
+- Container: `width: min(1140px, 100% - 2.5rem); margin-inline: auto;`
+- Section padding: `padding-block: clamp(4.25rem, 8vw, 6.75rem);`
+- Alternate backgrounds `--bg-primary` and `--bg-secondary` across consecutive sections.
+- Cards use `1px solid var(--border-hairline)`, subtle shadow `0 2px 12px rgba(26, 36, 33, 0.04)`, and `border-radius: 12px`. No heavy SaaS shadows, no stock photo URLs (use a clean, styled SVG/CSS editorial portrait placeholder frame with clear alt text instructions for replacing with a real `portrait.webp`), and no popup modals.
+- Minimal inline Feather/Lucide-style SVGs (`stroke="currentColor"`, `stroke-width="1.6"`, `aria-hidden="true"`).
+
+=== 3. EXACT SECTION ARCHITECTURE & COPY ===
+Build these sections in exact order with empathetic, grounded Kenyan-context copy:
+1. Skip-to-content link + Sticky Header (`76px` tall, blurred warm background): Wordmark on left, 4 anchor links (`Who I Help`, `Services & Fees`, `About`, `FAQ`), 1 terracotta CTA pill (`Book Session`), and accessible mobile hamburger button (`aria-expanded`, `aria-controls`) opening a slide-down mobile menu with `48px` minimum tap targets.
+2. Hero (`--bg-primary`): Asymmetric 12-col grid (`7fr 5fr`). Eyebrow (`NAIROBI & ONLINE ACROSS KENYA · CPB LICENSED`), H1 (`A quiet, confidential space to untangle what feels too heavy to carry alone.`), concise subheadline, two CTAs (`Request a 15-Min Intro Call` + `Chat via WhatsApp`), and 3-item Clinical Trust Strip (`CPB Licensed`, `100% Confidential`, `Kilimani & Teletherapy`). Right side: `4:5` rounded portrait container (`border-radius: 20px`) with subtle eucalyptus offset accent frame.
+3. "Who I Help" Validation Grid (`--bg-secondary`): Centered header (`You don't have to reach a breaking point before asking for support.`) + 6-card responsive grid (Quiet Burnout & High-Functioning Exhaustion; Overthinking, Anxiety & Panic; Couples & Relationship Strain; Grief, Loss & Major Transitions; Intergenerational & Boundary Stress; Workplace & Leadership Well-being).
+4. Services & Transparent Fees (`--bg-primary`): 3-column tier grid:
+   - Individual Therapy (`KES 4,500 / 50 mins`)
+   - Couples Counselling (`KES 6,500 / 75 mins`)
+   - Corporate & EAP Consultancy (`Custom Quote`)
+   Below cards: calm payment & sliding-scale notice box highlighting M-Pesa Paybill/Till, Bank Transfer, Insurance Receipts, and limited KES 2,500 student/sliding-scale slots.
+5. About & Credentials (`--bg-secondary`): 2-column layout with warm credential summary card on left and first-person narrative (`62ch` max) on right covering CPB Act No. 14 of 2014 compliance, KCPA membership, CBT/ACT/Trauma-informed care, and English/Kiswahili fluency.
+6. What to Expect (`--bg-primary`): 3 horizontal numbered steps (`01 Send a Brief Note`, `02 Free 15-Min Intro Call`, `03 Your First 50-Min Session`) with clean step badges.
+7. FAQ Accordion (`--bg-secondary`): Centered `780px` max-width container with 5 expandable `<button>` items addressing: Confidentiality & Kenya Data Protection Act (2019); Online Teletherapy effectiveness; M-Pesa payment & 24hr cancellation policy; What happens in Session 1; How the free 15-min call works. Smooth CSS grid-row/height transition and keyboard navigation (`Enter`/`Space`).
+8. Booking & Contact (`--bg-primary`): 2-column split.
+   - Left: Elevated white card (`--surface-elevated`) containing the 5-field Web3Forms form (`Name/Initials`, `Email`, `Phone/WhatsApp`, `Service Dropdown`, `Brief Note`), Kenya Data Protection Act (2019) confidentiality notice above the button, and inline accessible status region (`aria-live="polite"`) confirming delivery without leaving the page.
+   - Right: Direct Contact card (Email click-to-copy or mailto, Direct WhatsApp card, Clinic Hours Mon–Sat EAT, Kilimani Nairobi location note).
+9. Footer (`#1A2421` background, `#F8F7F4` text): Practice details, CPB registration note, quick links, and a clearly styled Emergency Crisis Disclaimer citing Befrienders Kenya (`+254 722 178 177`) and Kenya Red Cross (`1199`).
+10. Sticky Mobile Bottom Bar (hidden above `768px`, revealed smoothly via JS after scrolling `320px`): Two equal-width `48px`-tall buttons (`Book Intake` + `WhatsApp`).
+
+=== 4. ACCESSIBILITY, PERFORMANCE & INTERACTIVITY ===
+- Enforce `:focus-visible` outlines (`2px solid var(--focus-ring)`, `outline-offset: 3px`).
+- Respect `@media (prefers-reduced-motion: reduce)`.
+- JavaScript must handle:
+  1. Mobile menu toggle with Escape-key close and automatic close when an anchor link is clicked.
+  2. Accessible FAQ accordion (toggle `aria-expanded`, `hidden` / CSS open state, optional single-open behavior).
+  3. Form submission via `fetch('https://api.web3forms.com/submit', ...)` with loading spinner state, inline success message, and graceful error fallback advising WhatsApp/email if offline.
+  4. Smooth scroll behavior with `scroll-margin-top: 90px` on all section IDs so the sticky header never covers headings.
+Setting up Web3Forms (takes 60 seconds, $0 forever):
+Go to web3forms.com, enter your new custom email (hello@yourdomain.com), verify the email, and copy the Access Key[32]. Paste it into YOUR_WEB3FORMS_ACCESS_KEY in index.html. You get 250 free submissions/month with built-in spam/honeypot filtering—more than enough for a private therapy practice[32][33].
+Phase 5: Free Hosting & SSL Setup (Cloudflare Pages)
+Why Cloudflare Pages? It offers a permanent $0 free tier with unlimited bandwidth, automatic Let's Encrypt / Edge SSL, DDoS protection, and global CDN edge nodes (including African edge POPs for instant Kenyan mobile load times)[6][13]. You don't even need Git—you can drag-and-drop a folder[13].
+Step-by-Step Deployment (Without Breaking Your Email!)
+Prepare Your Local Folder:
+Create a folder named practice-site on your computer.
+Place index.html, styles.css, script.js, your optimized WebP portrait image (portrait.webp, compressed under 120 KB via Squoosh.app), robots.txt, and sitemap.xml inside it.
+Deploy to Cloudflare Pages:
+Log into Cloudflare Dashboard → Workers & Pages → Create → Pages → Direct Upload (drag and drop the practice-site folder)[13]. (Alternatively, push to a free private GitHub repo and connect it for automatic updates[6][34].)
+Click Deploy site. You will receive a live preview URL like amani-practice.pages.dev.
+Connect Your .com Domain Safely:
+Inside your Pages project, go to Custom domains → Set up a custom domain[35].
+Enter yourdomain.com and click Continue. Because your domain’s DNS is already on Cloudflare, Cloudflare automatically creates a flattened CNAME record pointing your root apex (yourdomain.com) to yourproject.pages.dev[35].
+Repeat Set up a custom domain for www.yourdomain.com so both www and non-www resolve cleanly.
+Verify Email Safety: Check DNS → Records in Cloudflare. Confirm your MX records (mx.zoho.com), SPF (TXT), DKIM (TXT), and DMARC (TXT) are completely untouched and set to DNS Only (grey cloud). Website hosting only touches CNAME / A records (@ and www), which never interfere with MX mail routing!
+Activate Free SSL (HTTPS) & Redirects:
+Go to SSL/TLS → Overview in Cloudflare and set encryption mode to Full (strict).
+Go to SSL/TLS → Edge Certificates and toggle Always Use HTTPS: ON and Automatic HTTPS Rewrites: ON.
+(Optional best practice) Under Rules → Redirect Rules, add a rule redirecting www.yourdomain.com/* (301 Permanent) to https://yourdomain.com/$1 so Google never indexes duplicate versions.
+Phase 6: Technical & On-Page SEO (Nairobi & Kenya Intent)
+Therapy referrals in Kenya spread heavily through Google Search ("counselling psychologist in Nairobi", "couples therapist Kilimani") and WhatsApp link sharing. Optimize <head> in index.html with these exact tags:
+1. Meta Title, Description & Canonical
+Html
+<title>Dr. Amani Wanjiku | Counselling Psychologist in Nairobi & Online Kenya</title>
+<meta name="description" content="CPB-licensed counselling psychologist in Kilimani, Nairobi & online across Kenya. Confidential therapy for anxiety, burnout, couples & corporate wellness. M-Pesa accepted.">
+<link rel="canonical" href="https://yourdomain.com/">
+Why this works: Places primary keyword + local intent ("Counselling Psychologist in Nairobi & Online Kenya") under 65 characters, while the description hits the three biggest Kenyan conversion triggers in under 158 characters: CPB license, Kilimani + Online, and M-Pesa accepted.
+2. Open Graph & WhatsApp Link Preview Tags
+When someone forwards your website link to a friend or spouse on WhatsApp, these tags render a clean, dignified preview card instead of a bare blue URL:
+Html
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta property="og:title" content="Dr. Amani Wanjiku — Counselling Psychologist | Nairobi & Online">
+<meta property="og:description" content="Confidential, evidence-based therapy for individuals, couples, and teams in Kenya. Book a free 15-minute intro call.">
+<meta property="og:image" content="https://yourdomain.com/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+(Tip: Create a clean 1200×630 og-preview.jpg image under 150 KB with your warm portrait and practice name on the --bg-primary background.)
+3. Local Practice Schema.org JSON-LD Markup
+Paste this inside <head> so Google understands your geographic location in Kenya, your credentials, opening hours, and KES pricing range:
+Html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "ProfessionalService"],
+  "name": "Amani Wellness Practice — Dr. Amani Wanjiku",
+  "description": "CPB-licensed counselling psychologist offering confidential individual therapy, couples counselling, and corporate mental health training in Kilimani, Nairobi and online across Kenya.",
+  "url": "https://yourdomain.com",
+  "telephone": "+254700000000",
+  "email": "hello@yourdomain.com",
+  "priceRange": "KES 2,500 - KES 6,500",
+  "currenciesAccepted": "KES",
+  "paymentAccepted": "M-Pesa, Bank Transfer",
+  "medicalSpecialty": "Psychiatric",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kilimani",
+    "addressLocality": "Nairobi",
+    "addressRegion": "Nairobi County",
+    "addressCountry": "KE"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Nairobi" },
+    { "@type": "Country", "name": "Kenya" }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:30",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "13:00"
+    }
+  ],
+  "availableLanguage": ["English", "Swahili"]
+}
+</script>
+(Bonus local SEO tip: Also claim a free Google Business Profile at business.google.com using your Kilimani consultation room or "Service Area: Nairobi & Kenya" for teletherapy—it feeds Google Maps directly into local searches alongside your static site.)
+Phase 7: Search Engine Indexing
+1. Create robots.txt (in your root folder)
+Txt
+User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml
+2. Create sitemap.xml (in your root folder)
+Xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://yourdomain.com/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+(Re-upload your folder to Cloudflare Pages after adding these two files and confirm https://yourdomain.com/sitemap.xml loads in your browser.)
+3. Verify & Request Indexing in Google Search Console
+Visit search.google.com/search-console and log in with your personal Google account.
+Click Add Property → choose Domain (left box) → enter yourdomain.com.
+Copy the TXT verification record (google-site-verification=...).
+In Cloudflare DNS → Records, add a TXT record (Name: @, Content: google-site-verification=...). Return to Search Console and click Verify.
+In the left sidebar, go to Sitemaps, enter sitemap.xml, and click Submit.
+Paste https://yourdomain.com/ into the top URL Inspection bar → click Test Live URL → click Request Indexing. Googlebot typically crawls and indexes clean static sites within 24–72 hours.
+Phase 8: Pre-Launch Verification Checklist
+Run every check below on both desktop and a real mobile phone before sharing your link publicly:
+Mobile Responsiveness & Ergonomics:
+
+Open on a smartphone (375px width): verify zero horizontal scrolling (overflow-x), readable body text (16px+), and crisp spacing around cards.
+
+Test the hamburger menu drawer, tap every navigation anchor link, and verify the sticky bottom Book Intake / WhatsApp bar appears cleanly after scrolling past the hero.
+Visual Polish & Copy Accuracy:
+
+Replace all placeholder text (Dr. Amani Wanjiku, CPB/XXXX/2026, Kilimani, KES fees, WhatsApp number) with your verified clinical details.
+
+Confirm your real portrait is saved as compressed .webp (< 120 KB), loads immediately without layout shift (width/height attributes set), and shows natural warm lighting.
+Performance & Accessibility Audit:
+
+Run Chrome DevTools Lighthouse (Mobile mode): aim for 95–100 across Performance, Accessibility, Best Practices, and SEO.
+
+Press Tab repeatedly from the top of the page: verify every link, FAQ button, and form input shows a clear dark-pine focus ring and that FAQs open/close with Enter or Space.
+SSL & Security Check:
+
+Visit http://yourdomain.com and http://www.yourdomain.com—both must redirect automatically to https://yourdomain.com with a valid padlock icon.
+Custom Email Deliverability Test:
+
+Send an email from hello@yourdomain.com (via Zoho webmail or mobile app) to a personal Gmail address—confirm it lands in the Primary Inbox (not Spam) and shows mailed-by: yourdomain.com / signed-by: yourdomain.com.
+
+Run one free check at mail-tester.com to confirm SPF, DKIM, and DMARC score 9/10 or 10/10.
+
+Reply from your personal Gmail back to hello@yourdomain.com and confirm instant receipt inside Zoho Mail.
+Form, WhatsApp & Social Sharing Tests:
+
+Submit a real test inquiry through your website booking form—verify the inline confirmation message appears and the submission arrives in hello@yourdomain.com via Web3Forms within 15 seconds.
+
+Tap your WhatsApp button on mobile—confirm it opens WhatsApp directly to your practice number with the pre-filled empathetic greeting.
+
+Paste https://yourdomain.com into a private WhatsApp chat (e.g., messaging yourself)—confirm your custom title, description, and og-preview.jpg card render cleanly.
